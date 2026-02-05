@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Dimensions,
+  Share,
 } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 import { Contact } from '../types/contact';
@@ -42,6 +43,18 @@ export function QRCodeDisplayRN({ contact, onClose }: QRCodeDisplayProps) {
       </View>
     );
   }
+
+  const shareLink = `https://sharecontact.app/?contact=${encodeURIComponent(vCard)}`;
+
+  const handleShareLink = async () => {
+    try {
+      await Share.share({
+        message: shareLink,
+      });
+    } catch (error) {
+      // Best-effort sharing: ignore if user cancels.
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -76,6 +89,16 @@ export function QRCodeDisplayRN({ contact, onClose }: QRCodeDisplayProps) {
 
       <View style={styles.securityBadge}>
         <Text style={styles.securityText}>🔒 Partage sécurisé</Text>
+      </View>
+
+      <View style={styles.linkSection}>
+        <Text style={styles.linkTitle}>🔗 Partage à distance</Text>
+        <Text style={styles.linkText} selectable numberOfLines={2}>
+          {shareLink}
+        </Text>
+        <TouchableOpacity style={styles.linkButton} onPress={handleShareLink}>
+          <Text style={styles.linkButtonText}>Partager le lien</Text>
+        </TouchableOpacity>
       </View>
 
       <TouchableOpacity style={styles.closeButton} onPress={onClose}>
@@ -155,6 +178,36 @@ const styles = StyleSheet.create({
     color: '#10B981',
     fontWeight: '500',
   },
+  linkSection: {
+    backgroundColor: '#F9FAFB',
+    borderRadius: 8,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+    marginBottom: 16,
+  },
+  linkTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111827',
+    marginBottom: 8,
+  },
+  linkText: {
+    fontSize: 12,
+    color: '#4B5563',
+    marginBottom: 10,
+  },
+  linkButton: {
+    backgroundColor: '#111827',
+    paddingVertical: 10,
+    borderRadius: 6,
+    alignItems: 'center',
+  },
+  linkButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+  },
   errorTitle: {
     fontSize: 24,
     textAlign: 'center',
@@ -178,3 +231,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+
+

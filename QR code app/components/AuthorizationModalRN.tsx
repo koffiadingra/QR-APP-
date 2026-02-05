@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -36,9 +36,8 @@ export function AuthorizationModalRN({
 
   const handleConfirm = async () => {
     if (type === 'nfc') {
-      // Pour NFC
       setIsWriting(true);
-      
+
       const vCard = createSecureVCard({
         firstName: contact.firstName,
         lastName: contact.lastName,
@@ -50,7 +49,7 @@ export function AuthorizationModalRN({
       });
 
       if (!vCard) {
-        Alert.alert('Erreur', 'Impossible de créer la vCard');
+        Alert.alert('Erreur', 'Impossible de creer la vCard');
         setIsWriting(false);
         return;
       }
@@ -60,7 +59,7 @@ export function AuthorizationModalRN({
 
       if (result.success) {
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        Alert.alert('Succès', 'Contact écrit sur la puce NFC');
+        Alert.alert('Succes', 'Contact ecrit sur la puce NFC');
         onCancel();
       } else {
         await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
@@ -81,34 +80,34 @@ export function AuthorizationModalRN({
           </View>
 
           <View style={styles.warning}>
-            <Text style={styles.warningIcon}>⚠️attention</Text>
+            <Text style={styles.warningIcon}>!</Text>
             <Text style={styles.warningText}>
               Vous allez partager vos informations personnelles
             </Text>
           </View>
 
           <View style={styles.contactInfo}>
-            <Text style={styles.sectionTitle}>Contact à partager :</Text>
+            <Text style={styles.sectionTitle}>Contact a partager :</Text>
             <View style={styles.infoBox}>
               <Text style={styles.contactName}>
                 {contact.firstName} {contact.lastName}
               </Text>
-              <Text style={styles.contactDetail}>📧 {contact.email}</Text>
-              <Text style={styles.contactDetail}>📱 {contact.phone}</Text>
+              <Text style={styles.contactDetail}>{contact.email}</Text>
+              <Text style={styles.contactDetail}>{contact.phone}</Text>
               {contact.company && (
-                <Text style={styles.contactDetail}>🏢 {contact.company}</Text>
+                <Text style={styles.contactDetail}>{contact.company}</Text>
               )}
               {contact.position && (
-                <Text style={styles.contactDetail}>💼 {contact.position}</Text>
+                <Text style={styles.contactDetail}>{contact.position}</Text>
               )}
               {contact.website && (
-                <Text style={styles.contactDetail}>🌐 {contact.website}</Text>
+                <Text style={styles.contactDetail}>{contact.website}</Text>
               )}
             </View>
           </View>
 
           <View style={styles.methodInfo}>
-            <Text style={styles.sectionTitle}>Méthode de partage :</Text>
+            <Text style={styles.sectionTitle}>Methode de partage :</Text>
             <View style={styles.methodBox}>
               <Text style={styles.methodText}>
                 {methodIcon} {methodText}
@@ -117,7 +116,7 @@ export function AuthorizationModalRN({
           </View>
 
           <View style={styles.securityBadge}>
-            <Text style={styles.securityText}>🔒 Partage sécurisé et chiffré</Text>
+            <Text style={styles.securityText}>Partage securise</Text>
           </View>
 
           <View style={styles.actions}>
@@ -126,7 +125,7 @@ export function AuthorizationModalRN({
               onPress={onCancel}
               disabled={isWriting}
             >
-              <Text style={styles.denyButtonText}>✕ Refuser</Text>
+              <Text style={styles.denyButtonText}>Refuser</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -135,7 +134,7 @@ export function AuthorizationModalRN({
               disabled={isWriting}
             >
               <Text style={styles.authorizeButtonText}>
-                {isWriting ? '⏳ Écriture...' : '✓ Autoriser'}
+                {isWriting ? 'Ecriture...' : 'Autoriser'}
               </Text>
             </TouchableOpacity>
           </View>
@@ -170,7 +169,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   icon: {
-    fontSize: 48,
+    fontSize: 24,
     marginBottom: 8,
   },
   title: {
@@ -188,7 +187,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   warningIcon: {
-    fontSize: 20,
+    fontSize: 16,
     marginRight: 8,
   },
   warningText: {
@@ -276,3 +275,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+

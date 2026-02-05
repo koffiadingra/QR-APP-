@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   View,
   Text,
@@ -49,24 +49,24 @@ export function ContactCardRN({
             {contact.firstName} {contact.lastName}
           </Text>
           {contact.company && (
-            <Text style={styles.detail}>🏢 {contact.company}</Text>
+            <Text style={styles.detail}>ðŸ¢ {contact.company}</Text>
           )}
           {contact.position && (
-            <Text style={styles.detail}>💼 {contact.position}</Text>
+            <Text style={styles.detail}>ðŸ’¼ {contact.position}</Text>
           )}
         </View>
       </View>
 
       <View style={styles.details}>
         <Text style={styles.detailRow}>
-          📧 {contact.email}
+          ðŸ“§ {contact.email}
         </Text>
         <Text style={styles.detailRow}>
-          📱 {contact.phone}
+          ðŸ“± {contact.phone}
         </Text>
         {contact.website && (
           <Text style={styles.detailRow}>
-            🌐 {contact.website}
+            ðŸŒ {contact.website}
           </Text>
         )}
       </View>
@@ -78,7 +78,6 @@ export function ContactCardRN({
         >
           <Text style={styles.actionButtonText}>📱 QR Code</Text>
         </TouchableOpacity>
-
         <TouchableOpacity
           style={[styles.actionButton, styles.nfcButton]}
           onPress={() => onShareNFC(contact)}
@@ -86,11 +85,12 @@ export function ContactCardRN({
           <Text style={styles.actionButtonText}>📡 NFC</Text>
         </TouchableOpacity>
 
+
         <TouchableOpacity
           style={[styles.actionButton, styles.deleteButton]}
           onPress={handleDelete}
         >
-          <Text style={styles.deleteButtonText}>🗑️</Text>
+          <Text style={styles.deleteButtonText}>ðŸ—‘ï¸</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -185,3 +185,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
 });
+
+
+
+
+
+
+
+
