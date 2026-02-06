@@ -17,9 +17,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.sharecontact.app",
-      "infoPlist": {
-        "NFCReaderUsageDescription": "Cette application utilise le NFC pour partager des contacts de manière sécurisée."
-      }
+      "infoPlist": {}
     },
     "android": {
       "adaptiveIcon": {
@@ -28,7 +26,6 @@
       },
       "package": "com.sharecontact.app",
       "permissions": [
-        "android.permission.NFC",
         "android.permission.VIBRATE"
       ]
     },
@@ -52,3 +49,6 @@
     ]
   }
 }
+
+
+

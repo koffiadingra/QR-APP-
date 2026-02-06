@@ -11,14 +11,12 @@ import { Contact } from '../types/contact';
 interface ContactCardProps {
   contact: Contact;
   onShareQR: (contact: Contact) => void;
-  onShareNFC: (contact: Contact) => void;
   onDelete: (id: string) => void;
 }
 
 export function ContactCardRN({
   contact,
   onShareQR,
-  onShareNFC,
   onDelete,
 }: ContactCardProps) {
   const initials = `${contact.firstName[0]}${contact.lastName[0]}`.toUpperCase();
@@ -78,13 +76,6 @@ export function ContactCardRN({
         >
           <Text style={styles.actionButtonText}>📱 QR Code</Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.actionButton, styles.nfcButton]}
-          onPress={() => onShareNFC(contact)}
-        >
-          <Text style={styles.actionButtonText}>📡 NFC</Text>
-        </TouchableOpacity>
-
 
         <TouchableOpacity
           style={[styles.actionButton, styles.deleteButton]}
@@ -167,9 +158,6 @@ const styles = StyleSheet.create({
   },
   qrButton: {
     backgroundColor: '#4F46E5',
-  },
-  nfcButton: {
-    backgroundColor: '#10B981',
   },
   deleteButton: {
     backgroundColor: '#FEE2E2',

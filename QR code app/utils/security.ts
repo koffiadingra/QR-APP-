@@ -200,9 +200,6 @@ class RateLimiter {
   }
 }
 
-export const nfcRateLimiter = new RateLimiter();
-
-
 export class SecurityLogger {
   private static logs: Array<{ timestamp: number; event: string; details: any }> = [];
   private static readonly maxLogs = 100;
@@ -238,9 +235,11 @@ export class SecurityLogger {
     const anomalies: string[] = [];
     const recentLogs = this.logs.filter(log => Date.now() - log.timestamp < 60000);
 
-    const failedAttempts = recentLogs.filter(log => log.event === 'nfc_validation_failed');
+    const failedAttempts = recentLogs.filter(
+      log => log.event === 'vcard_creation_failed' || log.event === 'vcard_unsafe'
+    );
     if (failedAttempts.length > 3) {
-      anomalies.push('Tentatives NFC suspectes détectées');
+      anomalies.push('Tentatives suspectes détectées');
     }
 
     return anomalies;
@@ -351,3 +350,4 @@ EMAIL:${safeContact.email}`;
 
   return vcard;
 }
+

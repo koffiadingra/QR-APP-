@@ -1,21 +1,16 @@
-﻿import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
   Modal,
-  Alert,
 } from 'react-native';
 import { Contact } from '../types/contact';
-import { secureNFC } from '../utils/nfcSecurity';
-import { createSecureVCard } from '../utils/security';
-import * as Haptics from 'expo-haptics';
 
 interface AuthorizationModalProps {
   visible: boolean;
   contact: Contact | null;
-  type: 'qr' | 'nfc';
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -23,52 +18,13 @@ interface AuthorizationModalProps {
 export function AuthorizationModalRN({
   visible,
   contact,
-  type,
   onConfirm,
   onCancel,
 }: AuthorizationModalProps) {
-  const [isWriting, setIsWriting] = useState(false);
-
   if (!contact) return null;
 
-  const methodText = type === 'qr' ? 'QR Code' : 'NFC';
-  const methodIcon = type === 'qr' ? '📱' : '📡';
-
-  const handleConfirm = async () => {
-    if (type === 'nfc') {
-      setIsWriting(true);
-
-      const vCard = createSecureVCard({
-        firstName: contact.firstName,
-        lastName: contact.lastName,
-        email: contact.email,
-        phone: contact.phone,
-        company: contact.company,
-        position: contact.position,
-        website: contact.website,
-      });
-
-      if (!vCard) {
-        Alert.alert('Erreur', 'Impossible de creer la vCard');
-        setIsWriting(false);
-        return;
-      }
-
-      const result = await secureNFC.writeSecure(vCard);
-      setIsWriting(false);
-
-      if (result.success) {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        Alert.alert('Succes', 'Contact ecrit sur la puce NFC');
-        onCancel();
-      } else {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-        Alert.alert('Erreur NFC', result.error || 'Erreur inconnue');
-      }
-    } else {
-      onConfirm();
-    }
-  };
+  const methodText = 'QR Code';
+  const methodIcon = '📱';
 
   return (
     <Modal visible={visible} transparent animationType="fade">
@@ -123,19 +79,15 @@ export function AuthorizationModalRN({
             <TouchableOpacity
               style={[styles.button, styles.denyButton]}
               onPress={onCancel}
-              disabled={isWriting}
             >
               <Text style={styles.denyButtonText}>Refuser</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={[styles.button, styles.authorizeButton]}
-              onPress={handleConfirm}
-              disabled={isWriting}
+              onPress={onConfirm}
             >
-              <Text style={styles.authorizeButtonText}>
-                {isWriting ? 'Ecriture...' : 'Autoriser'}
-              </Text>
+              <Text style={styles.authorizeButtonText}>Autoriser</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -275,5 +227,3 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
-
-

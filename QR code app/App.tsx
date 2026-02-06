@@ -26,11 +26,9 @@ export default function App() {
   const [authModal, setAuthModal] = useState<{
     show: boolean;
     contact: Contact | null;
-    type: 'qr' | 'nfc';
   }>({
     show: false,
     contact: null,
-    type: 'qr',
   });
 
   useEffect(() => {
@@ -61,27 +59,20 @@ export default function App() {
 
   const handleShareQR = (contact: Contact) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    setAuthModal({ show: true, contact, type: 'qr' });
-  };
-
-  const handleShareNFC = (contact: Contact) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    setAuthModal({ show: true, contact, type: 'nfc' });
+    setAuthModal({ show: true, contact });
   };
 
   const handleAuthConfirm = () => {
     if (authModal.contact) {
-      if (authModal.type === 'qr') {
-        setSelectedContact(authModal.contact);
-        setShowQRCode(true);
-      }
+      setSelectedContact(authModal.contact);
+      setShowQRCode(true);
     }
-    setAuthModal({ show: false, contact: null, type: 'qr' });
+    setAuthModal({ show: false, contact: null });
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   };
 
   const handleAuthCancel = () => {
-    setAuthModal({ show: false, contact: null, type: 'qr' });
+    setAuthModal({ show: false, contact: null });
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   };
 
@@ -125,7 +116,6 @@ export default function App() {
                     contact={contact}
                     onDelete={handleDeleteContact}
                     onShareQR={handleShareQR}
-                    onShareNFC={handleShareNFC}
                   />
                 ))}
               </View>
@@ -162,7 +152,6 @@ export default function App() {
       <AuthorizationModalRN
         visible={authModal.show}
         contact={authModal.contact}
-        type={authModal.type}
         onConfirm={handleAuthConfirm}
         onCancel={handleAuthCancel}
       />

@@ -1,8 +1,8 @@
 # ShareContact - Version React Native
 
-Application mobile native de partage de contacts sécurisés par QR Code et NFC.
+Application mobile native de partage de contacts sécurisés par QR Code.
 
-## 🚀 Installation
+## Installation
 
 ### Prérequis
 
@@ -46,7 +46,7 @@ npm run android
 npm run ios
 ```
 
-## 📱 Fonctionnalités
+## Fonctionnalités
 
 ### ✅ Gestion des contacts
 - Ajouter des contacts avec validation complète
@@ -60,17 +60,10 @@ npm run ios
 - Compatible avec tous les scanners de QR Code
 - Modal de confirmation avant partage
 
-### 📡 Partage par NFC
-- Écriture sécurisée sur puces NFC
-- Lecture de puces NFC
-- Détection automatique de la disponibilité NFC
-- Protection contre les attaques NFC
-
 ### 🔒 Sécurité renforcée
 - Validation stricte de tous les champs
 - Sanitisation des données
 - Protection contre les injections
-- Rate limiting (limite de tentatives)
 - Logging des événements de sécurité
 - Détection d'anomalies en temps réel
 - Chiffrement des données sensibles
@@ -80,25 +73,7 @@ npm run ios
 - Confirmation tactile des actions
 - Améliore l'expérience utilisateur
 
-## 🛠️ Configuration NFC
-
-### Android
-
-Le NFC est activé par défaut. Assurez-vous que :
-1. Le NFC est activé dans les paramètres du téléphone
-2. L'application a les permissions nécessaires (déjà configurées)
-
-### iOS
-
-Pour tester le NFC sur iOS :
-1. Seuls les iPhones 7 et plus récents supportent le NFC
-2. Le NFC fonctionne uniquement sur un appareil physique (pas d'émulateur)
-3. Vous devez construire l'app avec EAS Build :
-```bash
-eas build --platform ios
-```
-
-## 📦 Structure du projet
+## Structure du projet
 
 ```
 react-native/
@@ -109,7 +84,6 @@ react-native/
 │   └── contact.ts                   # Type TypeScript pour les contacts
 ├── utils/
 │   ├── security.ts                  # Fonctions de sécurité
-│   ├── nfcSecurity.ts              # Gestionnaire NFC pour React Native
 │   └── storage.ts                   # Stockage AsyncStorage
 └── components/
     ├── ContactFormRN.tsx            # Formulaire d'ajout de contact
@@ -119,7 +93,7 @@ react-native/
     └── SecurityStatusRN.tsx         # Statut de sécurité
 ```
 
-## 🔐 Sécurité
+## Sécurité
 
 ### Protections implémentées
 
@@ -128,25 +102,18 @@ react-native/
    - Limite de longueur des champs
    - Caractères dangereux bloqués
 
-2. **Protection NFC**
-   - Vérification de la disponibilité sécurisée
-   - Rate limiting (5 tentatives/minute)
-   - Validation de la taille des données (max 2KB)
-   - Détection de patterns suspects
-   - Timeout de 10 secondes
-
-3. **vCard sécurisée**
+2. **vCard sécurisée**
    - Format validé strictement
    - Pas de nested vCards
    - Pas de scripts ou code malveillant
    - Checksum pour vérifier l'intégrité
 
-4. **Logging et monitoring**
+3. **Logging et monitoring**
    - Tous les événements sont loggés
    - Détection automatique d'anomalies
    - Logs consultables dans l'interface
 
-## 📝 Utilisation
+## Utilisation
 
 ### Ajouter un contact
 
@@ -162,26 +129,7 @@ react-native/
 3. Le QR Code s'affiche
 4. L'autre personne scanne avec son appareil
 
-### Partager par NFC
-
-1. Appuyez sur "📡 NFC" sur une carte de contact
-2. Confirmez le partage dans le modal
-3. Approchez votre téléphone d'une puce NFC
-4. Attendez la confirmation
-
-## 🚨 Dépannage
-
-### NFC ne fonctionne pas
-
-**Android :**
-- Vérifiez que le NFC est activé dans Paramètres > Connexions > NFC
-- Redémarrez l'application
-- Essayez avec une autre puce NFC
-
-**iOS :**
-- Le NFC ne fonctionne pas dans Expo Go
-- Vous devez construire l'app en standalone
-- Utilisez EAS Build
+## Dépannage
 
 ### QR Code ne scanne pas
 
@@ -201,7 +149,7 @@ npm install
 expo start -c
 ```
 
-## 🔄 Build de production
+## Build de production
 
 ### Android (APK)
 
@@ -217,26 +165,24 @@ eas build --platform android --profile preview
 eas build --platform ios
 ```
 
-## 📄 Dépendances principales
+## Dépendances principales
 
 - **expo** : Framework React Native
-- **react-native-nfc-manager** : Gestion du NFC
 - **react-native-qrcode-svg** : Génération de QR codes
 - **@react-native-async-storage/async-storage** : Stockage local
 - **expo-haptics** : Retour haptique
 
-## 🤝 Support
+## Support
 
 Pour toute question ou problème :
 - Documentation Expo : https://docs.expo.dev
-- Documentation NFC : https://docs.expo.dev/guides/using-nfc/
 - React Native docs : https://reactnative.dev/docs/getting-started
 
-## 📱 Tester l'application
+## Tester l'application
 
 1. Installez Expo Go sur votre téléphone
 2. Lancez `npm start` dans le dossier `react-native`
 3. Scannez le QR Code avec Expo Go
 4. L'application se charge automatiquement
 
-Bon développement ! 🚀
+Bon développement !

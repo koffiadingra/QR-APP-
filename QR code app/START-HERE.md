@@ -63,14 +63,8 @@ Choisissez votre guide selon votre niveau :
 - Compatible tous appareils
 - Format vCard standard
 
-✅ **Partage par NFC**
-- Écriture sur puces NFC
-- Lecture de puces NFC
-- Protection avancée
-
 ✅ **Sécurité**
 - Validation des données
-- Rate limiting
 - Logging des événements
 - Protection contre les attaques
 
@@ -111,11 +105,6 @@ npm start -- --tunnel
 2. Essayez : `npm start -- --tunnel`
 3. Redémarrez : appuyez sur `r` dans le terminal
 
-### Q : Comment tester le NFC ?
-- Activez le NFC dans les paramètres de votre téléphone
-- Ayez une puce NFC vierge à disposition
-- Sur iOS : utilisez EAS Build (Expo Go ne supporte pas le NFC)
-
 ---
 
 ## 📂 Fichiers importants
@@ -136,7 +125,6 @@ react-native/
 │
 ├── 📂 utils/                     ← Logique métier
 │   ├── security.ts
-│   ├── nfcSecurity.ts
 │   └── storage.ts
 │
 └── 📂 types/                     ← Types TypeScript
@@ -150,7 +138,6 @@ react-native/
 1. **Testez les fonctionnalités**
    - Ajoutez un contact
    - Générez un QR Code
-   - Testez le NFC
 
 2. **Explorez le code**
    - Ouvrez `App.tsx`
@@ -195,7 +182,7 @@ react-native/
 npm install && npm start
 ```
 
-**Scannez le QR Code avec Expo Go et profitez de l'app ! 🎉**
+**Scannez le QR Code avec Expo Go et profitez de l'app !**
 
 ---
 

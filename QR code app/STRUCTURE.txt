@@ -23,7 +23,6 @@ react-native/
 │
 ├── 📂 utils/                     → Utilitaires
 │   ├── security.ts
-│   ├── nfcSecurity.ts
 │   └── storage.ts
 │
 ├── 📂 types/                     → Types TypeScript
@@ -64,7 +63,6 @@ react-native/
 - React Native (via Expo)
 - TypeScript
 - AsyncStorage (stockage)
-- NFC Manager (lecture/écriture NFC)
 - QRCode SVG (génération QR)
 - Haptics (vibrations)
 
@@ -73,9 +71,7 @@ react-native/
 
 ✅ Validation des entrées
 ✅ Sanitisation des données
-✅ Rate limiting
 ✅ Logging sécurisé
-✅ Protection NFC
 ✅ vCard sécurisée
 
 📚 Documentation
@@ -93,7 +89,6 @@ Commencez par lire dans cet ordre :
 Version React Native (ce dossier) :
 ✅ Application mobile native
 ✅ Disponible sur Play Store / App Store
-✅ Meilleur support NFC
 ✅ Performance native
 ✅ Retour haptique
 ✅ AsyncStorage
@@ -138,7 +133,7 @@ iOS IPA :
 - app.json          → Configuration Expo (nom, icône, etc.)
 - eas.json          → Configuration des builds
 
-🔄 Workflow de développement
+🔁 Workflow de développement
 ---------------------------
 
 1. Modifiez le code (App.tsx, components/, etc.)
@@ -169,4 +164,4 @@ Appuyez sur 'r' dans le terminal pour forcer un rechargement.
 Ouvrez un terminal dans ce dossier et tapez :
   npm install && npm start
 
-Bonne programmation ! 🎉
+Bonne programmation !
